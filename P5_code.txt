@@ -1,0 +1,15 @@
+DROP FUNCTION IF EXISTS Division;
+
+DELIMITER //
+CREATE FUNCTION Division(first_number FLOAT, second_number FLOAT)
+RETURNS INT
+DETERMINISTIC 
+NO SQL
+BEGIN
+    DECLARE result FLOAT;
+    SET result = first_number / second_number;
+    RETURN result;
+END //
+DELIMITER ;
+
+SELECT quantity, Division(quantity, 3) AS division_result FROM order_details;
